@@ -1,0 +1,934 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={A subexponential algorithm for the Kleitman--West problem}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Subexponential search at fixed rank}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\mathcal C(#1)}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\bad}{\mathcal B}
+\title{\vspace{-30pt}\bfseries\color{ink}A subexponential algorithm for the Kleitman--West problem}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\newcommand{\HH}{\mathcal H}
+\newcommand{\II}{\mathcal I}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\V}{\mathcal V}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{abstract}
+For each fixed rank $r\ge2$ we bound the number of maximal
+tuples of a shifted optimal family in the Johnson graph
+$J(n,r)$ by $O_r(n^{1-1/r!})$, uniformly in its size. The
+same bound holds for the number of minimal missing tuples.
+It follows that for all sufficiently large $n$ one can
+compute the entire edge-isoperimetric function exactly in
+$\exp(O_r(n^{1-1/r!}\log^2 n))$ time. The algorithm requires
+no asymptotic constants. The starting dimension for its
+guarantee is not effective. We refine a description by
+extreme coordinates, reducing the number of free positions
+at each step. An antichain estimate controls the effect
+of a linear number of changes at the final scale.
+\end{abstract}
+
+\section{Results and algorithm}
+In the Johnson graph $J(n,r)$ the vertices are $r$-sets
+of $[n]$, adjacent if one exchange suffices. We call them
+words and their elements letters. Write $e(X)$ for the
+number of induced edges in a family $X$, and $M_r(n,m)$
+for its maximum over families of size $m$. The edge
+boundary is $r(n-r)m-2e(X)$.
+
+Use increasing tuples, ordered coordinatewise. A shifted
+family is an ideal in this order. A maximum can be chosen
+shifted by \cite[Lemma 3.1]{Zeng}. The two frontiers of an
+ideal are its maximal members and the minimal members of
+its complement. Write $f(X)$ for the larger frontier size.
+We use rank fixed throughout.
+
+\begin{theorem}\label{main}
+For every fixed $r\ge2$ and every shifted optimizer $X$
+in $J(n,r)$,
+\[
+ f(X)=O_r(n^{1-1/r!}).
+\]
+The bound is uniform over $0\le |X|\le\binom nr$.
+\end{theorem}
+
+\begin{corollary}\label{algorithm}
+For every fixed rank $r\ge2$ there is an algorithm
+computing $M_r(n,m)$ and a shifted maximizing family for
+all $m$ in time
+\[
+ \exp\big(O_r(n^{1-1/r!}\log^2 n)\big)
+\]
+for all sufficiently large $n$.
+\end{corollary}
+\begin{proof}
+List all sets of at most
+$\lceil n^{1-1/r!}\rceil\lceil\log_2(n+1)\rceil$ tuples.
+The integer cutoff can be evaluated by raising integers
+to the fixed power $r!$. For each set form its downward
+closure. Retain the best score and a witness for each size.
+The number of possible tuples is at most $n^r$, and each
+test has polynomial cost. For a shifted family the score
+is the sum of
+\begin{equation}\label{weight}
+ \wt(x)=\sum_{i=1}^r(x_i-i)
+\end{equation}
+over its members, by counting decreasing exchanges.
+By Theorem~\ref{main} the list eventually includes the
+maximal members of each shifted optimizer. The extra
+logarithm absorbs the unknown constant. No claim is made
+that the cutoff is practical or that the algorithm detects
+when the guarantee starts.
+\end{proof}
+
+The proof uses the fixed-rank asymptotics of Zeng \cite{Zeng}
+and the dense and near-complete results of \cite{Dense,Rows}.
+It develops the two-extreme-letter description in
+\cite{Mixed} into a recursive decomposition. Section 2
+controls changes of frontiers. We then describe a single
+refinement and prove that a new partial family either
+belongs to a problem of lower rank or is an error of one
+sign at a smaller scale. The latter can be refined again.
+At the last scale a bound on the number of errors suffices.
+
+\section{Frontiers and bounded changes}
+Subtract $i$ from coordinate $i$ in an increasing $r$-tuple.
+This gives the weakly increasing tuples in $[0,n-r]^r$
+with integral entries. For any choice of $\ell$ positions
+the projection has as its range all weakly increasing
+$\ell$-tuples in the same interval. The least extension
+copies the previous specified value into each gap, with
+zero for an initial gap. The greatest extension copies the
+next value, using $n-r$ at the end. Both are monotone.
+
+Consequently lifting an ideal to a longer list of specified
+positions by taking its inverse image does not increase
+either frontier size. Each maximal tuple lifts by greatest
+extension, and each minimal missing tuple by least extension.
+Restriction to a smaller ground (a smaller upper endpoint)
+also cannot increase either size, by taking coordinatewise
+minima with the upper endpoint for maximal tuples and
+discarding infeasible minimal missing tuples. Returning to
+a larger ground without using its additional letters adds
+at most one minimal missing tuple, the least with final
+coordinate above the old bound. Complementing the family
+and reversing labels swaps the two frontiers.
+
+\begin{lemma}\label{changes}
+Let $I,J$ be ideals on weakly increasing $\ell$-tuples
+in an integer interval. If $|I\sym J|\le v$ and $f(I)\le t$
+with $t\ge1$, then
+\[
+ f(J)=O_\ell\big(t+t^{1/\ell}v^{1-1/\ell}\big).
+\]
+\end{lemma}
+\begin{proof}
+The chain case is immediate. Consider new maximal members
+of $J$ that lie outside $I$, and minimal missing members
+of $J$ outside $I$ that were not minimal missing for $I$.
+For either antichain, assign a tuple $x$ to the first
+minimal missing tuple $c$ of $I$ below it in an arbitrary
+fixed list. Every tuple in $[c,x)$ belongs to $J\setminus I$
+and is assigned by the same rule to $c$.
+
+Fix an integer $H\ge1$. If all differences $x_i-c_i$
+are below $\ell H$, at most $(\ell H)^{\ell-1}$ such
+tuples can be assigned to $c$ in the antichain, by
+projection off the last coordinate. Otherwise one
+coordinate of $x$ can be decreased by $H$ with all others
+fixed, staying above $c$ and weakly increasing. Indeed
+start at a difference at least $\ell H$ and move left
+whenever the preceding gap is below $H$. Each step
+loses less than $H$ in the difference since $c$ is
+nondecreasing. Charge the $H$ distinct predecessors to
+$J\setminus I$. In one direction the charged lines for an
+antichain are disjoint, since words differing in just one
+coordinate are comparable. Thus the bound for either
+antichain is $O_\ell(t H^{\ell-1}+v/H)$.
+The dual argument counts new frontiers inside $I$ using
+the decrements $I\setminus J$. Add the old frontiers and
+take $H=\max(1,\lceil(v/t)^{1/\ell}\rceil)$.
+\end{proof}
+
+In particular if $t=O(n^{1-\gamma})$ and $v=O(n)$,
+the new bound is $O(n^{1-\gamma/\ell})$. This estimate
+allows both additions and deletions at a single step.
+
+\section{Setup for one refinement}
+Write $N\asymp k$ for the current ground size and put
+$\alpha=\lim k/N\ge2^{-1/r}$. We pass to subsequences
+throughout. A cell of type $(a,b)$ specifies the first $a$
+and last $b$ entries of an increasing word, leaving the
+$m=r-a-b$ middle entries free. Assume $a+b\ge1$ and
+$m\ge1$. The available interval for the middle entries is
+strictly between the last specified low and first specified
+high entries, with $0,N+1$ used at missing ends.
+
+We shall refine a shifted base $F$ of whole cells. We state
+the hypotheses precisely so that the same step can be used
+after reversing the order.
+\begin{enumerate}
+\item Choose an integer $L=o(k)$, with $L\to\infty$.
+The low strip is $[L]$, and the high strip is
+$(k-L,k+L]\cap[N]$. For $N/k\to1$ enlarge $L$ so
+$k=N$ or $L>|N-k|$, as needed, taking $k=N$ whenever
+we make a reversal on a smaller ground. All entries
+between the strips are called ordinary. No base word
+uses a letter above $k+L$. If $\alpha<1$ require $b\ge1$.
+\item On the supported interval $[N]\cap[1,k+L]$ the decision
+in $F$ uses only which of the first $a$ entries are low
+and their values, and which of the last $b$ are high
+and their values. In particular ordinary values within
+these positions are immaterial.
+\item There is an absent cell with its $a$ specified
+initial letters low and its $b$ final letters high such
+that replacing the smallest specified high letter by
+an ordinary one makes it present. This last test is
+omitted if $b=0$. We call such an index a pivot.
+\end{enumerate}
+The test in item 3 is made with ordinary middle letters.
+By item 2 it then applies to any cell below that index
+having at least one of the $b$ final letters below the
+high strip: compare the other entries with those of the
+pivot, and use that $F$ is shifted. More explicitly, on
+moving the smallest high letter to an ordinary value,
+the smallest final entry becomes ordinary and the remaining
+$b-1$ final entries stay put. Decreasing any of them or
+any initial entry preserves membership. Clipping the
+ordinary entries gives the stated implication.
+
+Suppose a shifted optimizer $X$ contains $F$ and
+$y=|X\setminus F|=o(k^m)$. When $y=O(k)$, Section 2 already
+bounds the effect of this change at the word level. Otherwise
+pass to a scale
+\[
+ 1\le j<m,\qquad y=\Omega(k^j),\quad y=o(k^{j+1}),
+ \quad S=k^j/j!,\quad q=y/S.
+\]
+We may include $y=\Theta(k)$ in this argument too. Set
+$A=r-j-b>a$. Refine to type $(A,b)$. Choose $L'$ with
+\[
+ L'=o(k),\qquad (L+q)/L'\to0,\qquad
+ W=\min(N,k+L').
+\]
+Use the new strips $[L']$ and $(k-L',W]$. Say a refined
+cell is near if its $A$ initial entries are in the new
+low strip and its $b$ final entries are in the new high
+strip. Its middle ground has size $w=k+o(k)$ and its
+capacity is $(1+o(1))S$, uniformly. When $b=0$ we have
+$W=N=k+o(k)$.
+
+\paragraph{Score accounting.}
+For a near cell $C$ outside $F$ let $Y_C$ be the family
+of middle sets used by $X$. Its contribution to
+$e(X)-e(F)$ from \eqref{weight} is
+\begin{equation}\label{cell}
+ e(Y_C)+c_C |Y_C|,\qquad
+ c_C=\sum_{i\text{ specified}}(x_i-i)+j(x_A-A)
+     =bk+o(k).
+\end{equation}
+Indeed relabel the middle interval consecutively from one
+and count decreasing moves within it. In particular a
+partial cell with all predecessors present and all
+successors absent can be filled to any given size with a
+shifted optimal middle family.
+
+\paragraph{Rounding and feasible moves.}
+Let $\HH$ consist of the near cells outside $F$ whose
+occupancy fractions in $X$ are at least $1/2$. These
+fractions are nonincreasing under the product order.
+For a fixed relative fraction one uses the normalized
+uniform middle set. As either endpoint of its interval
+decreases it can be coupled to move down coordinatewise.
+On adjoining a new minimum to a set of size $w$, use it
+with probability $j/(w+1)$ in place of a random member.
+On deleting the maximum, if used, replace it by a random
+unused remaining letter. This proves monotonicity by
+shiftedness, as in \cite[Section 3]{Mixed}.
+
+Every predecessor outside $F$ of a near cell of occupancy
+bounded below is itself near, eventually. There is only
+a possible issue with the final $b$ entries. If a
+predecessor has any below the new high strip, those
+entries below it can be varied in an interval of length
+of order $L'$ just below $k-L'$, in the old ordinary
+range. More precisely replace all final entries at
+most $k-L'$ by increasing choices in
+$(k-2L',k-L']$. This keeps the index below the original
+near cell and preserves absence from $F$. The replaced
+entries were below the old high strip and the initial
+$A$ entries are at most $L'$. Each such cell has capacity
+$(1+o(1))S$ and occupancy bounded below, contradicting
+$y=o(L'S)$. Thus
+\[
+ F'=F\ \cup\!\!\bigcup_{C\in\HH} C
+\]
+is an ideal formed by adding $O(q)$ whole cells at the
+new tuple level. The same predecessor observation will
+apply to a fixed positive partial fraction.
+
+One may remove cells of $\HH$ in maximal order relative
+to $F$, or add any $O(q+1)$ cells in minimal order within
+a suitable supply of near cells. To see the latter, extend
+the pivot by $A-a$ more initial letters above $L$ in the
+new low strip. Varying the last of these in the upper
+half of that strip gives $\Omega(L')$ absent cells of
+$F$. Any predecessor outside $F$ is near by the pivot
+property. Thus after the $O(q)$ occupied cells there is
+still an adequate supply. In either direction an endpoint
+cell can be made partial. These operations can reach size
+$|X|$ from $F'$: in the removal direction $|X|\ge |F|$,
+and in the addition direction the required change is at
+most $y$.
+
+\section{Control of words outside the near cells}
+We use the following form of the fixed-rank estimate
+\cite[Theorem 1.1]{Zeng}, as derived in
+\cite[Section 3]{Dense}. With $S=k^j/j!$ set
+\[
+ H_j(u)=\min\{v-v^{1+1/j},1-v-(1-v)^{1+1/j}\},
+ \qquad v=\{u\}.
+\]
+It is symmetric at the integers, strictly concave between
+successive integers, and $jH_j(u)\sim |u|$ at zero.
+It is subadditive, strictly so if both arguments are
+nonintegral after reducing modulo one. For fixed $R\ge j$,
+$w\sim k$ and $z=\Omega(S)$, $z=o(k^{j+1})$ in range,
+\begin{equation}\label{scale}
+ 2 M_R(w,z)=jk(z-S H_j(z/S))+o(kz).
+\end{equation}
+For $z=o(S)$ we have
+$2M_R(w,z)\le(j-1+o(1))kz$ by the smaller scales.
+In the latter range all these maxima, allowing ground
+changes of $o(k)$, agree to $o(kz)$ by applying the
+estimate on a subsequence of definite scale. At $z=o(k)$
+use the trivial clique bound.
+
+For a family of outside words we measure the loss of their
+contributions to the doubled weight sum from $(j+2b)k$ per
+word. A loss can be signed. Let $Z$ be the words of
+$X\setminus F$ not in near cells, and $z=|Z|$.
+
+\begin{lemma}\label{far}
+The loss on $Z$ is at least $\xi kz$ for some $\xi>0$.
+At $z=o(S)$ their ordinary contribution is at most
+\begin{equation}\label{small}
+ bkz+M_j(k,z)+o(kz).
+\end{equation}
+For $j\ge2$ and $z/S$ tending to a finite positive limit,
+the loss exceeds $jkS H_j(z/S)$ by $\Omega(kS)$.
+\end{lemma}
+
+\begin{proof}
+A decreasing exchange entering $F$ must add a letter from
+the low strip or remove one of the last $b$ entries. Indeed
+otherwise the recorded low entries stay unchanged, as do
+the recorded high entries. When $b>0$, any unrecorded
+final entries below the old high strip only make this
+bound smaller: the relocation of a letter below that
+strip, without adding a low letter, cannot change the
+decision. We use this observation on supported words.
+
+\paragraph{Unsupported words.}
+First take words using letters above $W$; these occur only
+when $b\ge1$. Each such letter has frequency $o(S)$ by
+shiftedness: frequencies are nonincreasing above $k+L$ and
+their sum is at most $ry$. If the number of these words is
+$u$, their total ordinary weight is at most their edge
+count plus all contacts with the complete family on $W$
+letters. Here we may bound all decreasing exchanges to
+supported words by these contacts.
+
+We detail the exterior estimates from
+\cite[Section 3]{Dense} that apply to this count, denoted
+by $P$. They use $W/N\to\alpha\ge 2^{-1/r}$.
+At $u=o(S)$ we have
+\[
+ P\le ku+M_j(k,u)+o(ku)
+\]
+by the small exterior bound and \eqref{scale} on the
+smaller scales. For $u=\Omega(S)$ the loss
+$(j+2)ku-2P$ is at least $\xi ku$ for a fixed $\xi>0$.
+Moreover at a finite positive limit of $u/S$ and $j\ge2$
+it is at least $jkS H_j(u/S)+\Omega(kS)$.
+
+For the last two statements, extract cores of size $r-j$
+occurring in at least $\delta S$ words with $\delta$
+tending to zero slowly, as in the exterior proof in
+\cite[Section 3]{Dense}. The number of cores is
+$O_r(u/(\delta S))=o(k)$. Overlaps and cross edges cost
+$o(ku)$ in the estimates by taking $u/(\delta^2 k S)\to0$.
+There are no cores with exterior letters if $\delta$
+decreases slowly enough compared with the maximum exterior
+frequency divided by $S$. For each inner core with $vS$
+remaining extensions the saving in units $kS$ is at least
+\[
+ g_j(v)=(j+2)v-j\big((1+v)^{1+1/j}-1\big)
+\]
+up to summed error $o(u/S)$. This is the mixed estimate
+there, obtained by adding the extensions to a complete
+inner $j$-slice and using the dense upper bound.
+We have $v\le\alpha^{-j}-1+o(1)<1$, and $g_j(v)/v$
+is bounded below by a positive constant, with limit one
+at zero. For $j=1$ it equals $1-v$. For $j>1$,
+$g_j(v)>j H_j(v)$ at $v>0$, by strict concavity of
+the derivative of $x^{1+1/j}$ integrated on $[1-v,1+v]$.
+Unassigned words save one unit per word in units $k$,
+up to the same errors by the unassigned-word bound there.
+This proves the linear saving. At a positive finite
+limit of $u/S$, either a mixed part has positive limiting
+mass, giving a strict extra saving by subadditivity, or
+all such parts vanish uniformly. In the latter case the
+normalized saving is at least $u/S-o(1)>jH_j(u/S)$ with
+a limiting gap. This proves the claimed estimates.
+
+\paragraph{Supported words.}
+For the rest of $Z$ work on $[W]$. A decreasing exchange
+entering a near cell must add a low letter of the new
+strip, since a word with too few high letters cannot
+increase their number by decreasing a letter. Such exchanges
+cost $o(k)$ per word. Words with fewer than $b$ new high
+letters have at most $(b-1)k+o(k)$ contacts per word into
+$F$, by the opening observation. Their average internal
+degree is at most $(j+o(1))k$ by \eqref{scale} and the
+smaller scales. Edges between this group and the supported
+words having at least $b$ high letters require adding
+a high letter in one direction, and cost $O_r(L')$ per
+word of the first group.
+
+It remains to consider the group with at least $b$ high
+letters and fewer than $A$ low letters. We claim every
+$(r-j)$-letter core has $o(S)$ extensions in this group.
+Each letter in $(L',k-L']$ has frequency $o(S)$ among
+$X\setminus F$, since ordinary letters for the old strips
+are interchangeable in $F$ and their frequencies in the
+difference are nonincreasing. There are at least $L'-L$
+earlier ordinary positions for this estimate. Hence a
+core with $\Omega(S)$ extensions would consist of new
+strip letters. All but $o(S)$ of its extensions use
+only new ordinary letters beyond the core, since choosing
+one more strip letter costs $O_r(L'k^{j-1})$. The core
+must have more than $b$ high letters, since it has
+$A+b$ letters but fewer than $A$ low ones. Replace the
+smallest such high letter by any missing new ordinary
+letter. This preserves the recorded bottom data of $F$
+and the last $b$ letters. For $b=0$ there is no support
+restriction beyond $W=N$. The resulting words still
+belong to $X\setminus F$, and their multiplicity is
+bounded by $r$ for the fixed core. This forces
+$\Omega(k^{j+1})$ words, a contradiction.
+
+Thus this last group has average degree at most
+$(j-1+o(1))k$ by the active-direction bound in
+\cite[Section 3]{Dense}: apply the marking argument in
+all $(r-j)$-letter links and use bounded multiplicity.
+Contacts with $F$ are at most $bk+o(k)$ per word.
+Together the supported estimates give a saving of at
+least $(1-o(1))k$ per word. At size $o(S)$ one can
+instead use \eqref{scale} on the entire supported group
+for the sharper internal score. Combine supported and
+unsupported estimates by ordinary superadditivity of
+$M_j$ at small sizes, and subadditivity of $H_j$ for
+bounded scaled sizes, using $jH_j(x)<x$ for $x>0$.
+Ordinary superadditivity follows by repeatedly permuting
+a smaller family to have a word outside a larger one
+and taking union and intersection, which does not
+decrease the sum of induced edge counts.
+\end{proof}
+
+\section{Localization at the refined level}
+Let $E=|X\sym F'|$. In a near cell outside $F$ put
+$v_C=\min(|Y_C|,\binom wj-|Y_C|)$. Then
+$E=z+\sum_C v_C$. For the difference in score between
+$X$ and $F'$ subtract $(b+j/2)k$ times the size
+difference, and double. Each near cell contributes at
+most
+\begin{equation}\label{loss}
+ -\big(j(w-j)v_C-2M_j(w,v_C)\big)+o(k)v_C .
+\end{equation}
+This holds for both signs by regularity in a cell,
+\eqref{cell} and complementation in a full cell. The
+error is uniform since the strips have size $o(k)$.
+The expression in parentheses is at least $c k v_C$
+for some $c>0$ by \eqref{scale} at fractions up to half
+and the smaller-scale estimates. Combining with
+Lemma~\ref{far}, the centered difference is at most
+$-\xi' k E$ for a constant $\xi'>0$.
+
+Now adjust the size of $F'$ to $|X|$ by the cell moves
+of Section 3. Whole cells cost only $o(k)$ per changed
+word in centered units. The one possible partial cell
+costs $O(kS)$. The number of changed words is at most
+$E$, so optimality gives
+\begin{equation}\label{linear}
+ E=O(S).
+\end{equation}
+When $j=1$ we stop at this bound.
+
+\begin{lemma}\label{local}
+Let $j\ge2$. After taking subsequences, either $E=o(S)$
+or $X$ is exactly a union of cells of type $(A,b)$ and
+one additional partial cell of that type, whose middle
+family is optimal at rank $j$.
+\end{lemma}
+\begin{proof}
+Take a limit $u$ of $(|X|-|F'|)/S$. The adjustment used
+above now needs only boundedly many cells. By \eqref{scale},
+periodicity and symmetry, it has doubled centered cost
+at most $jkS H_j(u)+o(kS)$: every whole cell changes
+the scaled volume by $1+o(1)$ and the partial cell has
+an optimal middle family.
+
+Order the nonzero near-cell errors by decreasing magnitude,
+and let $x_i$ be their signed limits in units $S$, using
+zero padding. Thus $|x_i|\le1/2$. Let $v$ be the limiting
+mass $z/S$ of the other words, and let $d_0$ be the
+remaining unsigned mass after these and the $|x_i|$
+are removed from the limit of $E/S$. Write $d_1$ for
+the corresponding signed remainder. Then
+\[
+ u=\sum_i x_i+v+d_1,\qquad |d_1|\le d_0.
+\]
+By \eqref{loss} and \eqref{scale} the fixed masses
+cost at least $\sum_i j H_j(x_i)$ in units $kS$.
+The tail costs at least $d_0$ since
+$2M_j(w,t)\le(j-1+o(1))kt$ for $t=o(S)$. Formally,
+truncate after $h$ terms and then let $h$ tend to
+infinity, using \eqref{linear} to bound the maximum
+remaining mass by $O(1/h)$. Lemma~\ref{far} gives
+a strict excess over $jH_j(v)$ if $v>0$. By
+subadditivity the budget $jH_j(u)$ forces $v=0$
+and $d_0=0$ since $jH_j(d_1)<d_0$ if $d_0>0$.
+There is at most one nonzero $x_i$ by strictness for
+two nonintegral arguments.
+
+If $E$ is not $o(S)$ we therefore have one near cell
+$C$ with interior limiting occupancy. All its predecessors
+are in $F'$ and all strict successors are outside $F'$,
+by monotonicity and the predecessor observation of
+Section 3. Indeed any comparable near cell on the wrong
+side would have a second positive limiting error. Thus
+we can fill the preceding whole-cell ideal, retaining
+all other full cells of $F'$, and use $C$ for the
+remaining words.
+
+Let $s$ be the actual size on $C$, and count errors off
+$C$ as $h$ holes and $t$ extra words relative to $F'$,
+both $o(S)$. With $w$ the middle ground of $C$, the
+ordinary score, after subtracting the score of the
+other full cells and the base, is at most
+\begin{align*}
+ &c_C s+M_j(w,s)-(c_C+j(w-j))h+M_j(w,h)\\
+ &\hspace{35mm}{}+c_C t+M_j(w,t)+o(k(h+t)).
+\end{align*}
+This follows by \eqref{cell}, the complementary cell
+formula for holes, \eqref{small}, the rank comparison
+at smaller scales and ordinary superadditivity. The
+errors sum uniformly since every changed part outside
+$C$ is $o(S)$.
+
+By the dense insertion lemma of \cite[Section 5]{Dense}
+in the middle family, first at complementary size to
+remove $h$, then directly to add $t$,
+\begin{align*}
+ M_j(w,s-h+t)\ge{}& M_j(w,s)-j(w-j)h+M_j(w,h)\\
+ &{}+M_j(w,t)+\tau k(h+t)
+\end{align*}
+for some $\tau>0$. Both starting densities are interior.
+An optimal shifted middle family of size $s-h+t$ now
+beats the preceding bound unless $h=t=0$. Replacing
+the middle family if necessary proves optimality of
+its own score.
+\end{proof}
+
+\section{Eliminating errors of opposite signs}
+\begin{lemma}\label{trim}
+If $E=o(S)$, then $X$ and $F'$ are nested for large $k$.
+\end{lemma}
+\begin{proof}
+Write $H=F'\setminus X$, $Y=X\setminus F'$ and suppose
+$t=\min(|H|,|Y|)>0$. We adapt the trimming argument of
+\cite[Section 2]{Rows}. All holes are in the new full
+cells. Each has degree at least $(j+b)k-o(k)$ in $F'$.
+Indeed it has $j(k-o(k))$ neighbors within its own cell,
+and each of the $b$ specified high entries can be replaced
+by any missing ordinary letter, moving to a preceding
+cell. Each supported word outside $F'$ has at most
+$bk+o(k)$ contacts with $F'$, by the same clipped-coordinate
+observation as for $F$. To enter $F'$ the exchange must
+improve some recorded coordinate. An exchange to a
+larger letter cannot enter an ideal. A word with one
+letter above $W$ has at most $W$ contacts, and with more
+than one has none. Such words occur only if $b\ge1$.
+
+For $U\subseteq Z$ let
+$R_Z(U)=2e(Z)-2e(Z\setminus U)$.
+For $H_0\subseteq H$ and $Y_0\subseteq Y$ of size $t$,
+filling $H_0$ and removing $Y_0$ gains at least
+\begin{equation}\label{edit}
+ 2(j+b)kt-R_H(H_0)-R_Y(Y_0)-2e(Y_0,F')-o(kt)
+\end{equation}
+in doubled units. Here $e(Y_0,F')$ counts edges between
+the two disjoint families. This follows by computing
+the gain inside $F'$ and ignoring new contacts with
+retained exterior words. We always use the entire smaller
+error set. Pass to a scale $t=\Omega(k^i)$,
+$t=o(k^{i+1})$ with $0\le i\le j-1$, and put $K=j-i$.
+
+\paragraph{Selection rule.}
+When choosing $t$ words from a larger error family,
+let $Z$ be the current remainder and $u$ the number
+still required. While $u\ge\gamma t$, call a direction
+active when removing the specified letter leaves a line
+with at least $\eta N$ extensions in $Z$, for fixed
+small $\eta,\gamma>0$. All but $o(|Z|)$ words have at
+most $j-1$ active directions since $|Z|=o(k^j)$.
+We recall why. If a positive fraction has $l$ active
+directions, its words contain $\Omega(k^l)$ distinct
+$l$-sets. There are at most $r|Z|/(\eta N)$ active
+lines. Inside that fraction empty originally active
+lines with positive current size below $\rho N$ until
+none remain, choosing $\rho>0$ small enough to leave
+at least half the fraction. Change and mark $l$ unmarked
+active letters in turn, choosing each new word within
+this remainder. At every step one may retain the
+letter and there are at least $\rho N$ choices. The
+final marked set determines their ordered list up to
+$l!$ permutations. This proves the assertion.
+
+If there is a word with fewer than $K$ active directions,
+we may remove it singly. Otherwise, in any subfamily
+$V\subseteq Z$ of positive relative size we may choose
+a nonempty group of size at most $u$ consisting of
+all words of $V$ containing a specified $K$-set $I$,
+with mean costs satisfying any fixed typical upper
+bound up to $o(k)$ for costs of order $O_r(k)$. Indeed
+only $O_r(|Z|/u)=o(k^K)$ such sets have more than $u$
+extensions in $V$. By the marking argument with $l=K$,
+all but $o(|Z|)$ words of $V$ belong to a small group.
+Average over the corresponding group incidences, whose
+multiplicity is at most $2^r$. If each word of $V$
+has exactly two letters above $W$ and one such direction
+is active, we may require $I$ to contain a letter above
+$W$, by making that change first within $V$.
+
+The doubled removal cost of a group is its degree sum
+in $Z$ plus the cut to the rest. In counting the portion
+of the cut within $V$, one of the $K$ specified letters
+must change. At the end take the last fewer than $\gamma t$
+words at arbitrary cost $O_r(k)$ each. Taking $\eta$,
+then $\gamma$ small, it suffices to leave a fixed positive
+margin in the step estimates below. These estimates are
+uniform over the stages by passing to subsequences of
+violating stages if necessary.
+
+\paragraph{More holes.}
+If $|H|\ge|Y|$, then $Y_0=Y$ and
+\[
+ 2e(Y)+2e(Y,F')\le (2b+i+o(1))kt.
+\]
+For supported words this uses the degree bound
+\eqref{scale} or the trivial $o(k)$ estimate at $i=0$,
+and the contact bound. For unsupported words count all
+their contacts with supported words, including $F'$,
+against a complete family on $W$ letters. Apply the
+exterior estimate of \cite[Section 3]{Dense} at scale
+at most $i$ and use $b\ge1$ when necessary.
+For the holes work on the ground through $W\sim k$.
+A single removal as above costs at most
+$(2K-2+O_r(\eta)+o(1))k$. For groups take $V=Z$.
+Their mean cost per word is at most
+$(j-1+K+O_r(\eta)+o(1))k$. Thus in either case the
+leading coefficient is at most $2j-1-i$, leaving
+one unit of margin in \eqref{edit}.
+
+\paragraph{More additions.}
+If $|Y|\ge|H|$ the holes cost at most $(i+o(1))kt$.
+The target strict upper bound on the leading per-word
+cost in the larger family, including contacts, is
+$(2j+2b-i)k$. A single removal for low activity costs
+at most $2(K-1)N+2bk$ up to $O_r(\eta N)+o(k)$.
+It suffices that $j(1-\alpha)<1$. Otherwise split the
+current $Z$ into supported words, singles with one
+letter above $W$, and multiples with at least two.
+In the following bounds per word we omit the same small
+errors.
+\begin{itemize}
+\item If the multiples have positive relative size,
+take $V$ among them. If a positive fraction of $Z$
+has exactly two upper letters and an active upper
+direction, take those words and use a marked $I$
+meeting the upper letters. To avoid a cut to the other
+multiples not covered by the marked exchanges, take the
+group of \emph{all} multiples containing $I$, using
+the indicated fraction to find and average the small
+groups. The heavy group count and incidence argument
+still apply. Apart from changing a marked letter, the
+cut to singles can then use only one further upper
+direction and costs at most $W$ more per word. If the
+indicated fraction vanishes, use all multiples, with
+unmarked groups allowed. Typical words have only
+$O_r(\eta N)$ contacts to singles, so these may be
+included in the averaged costs. Thus the bound in
+either case is
+\[
+ (j-1+K)N+k .
+\]
+There are no contacts with $F'$. The margin follows
+from $b\ge1$ and $(2j+1-i)(1-\alpha)<2$.
+\item With negligible multiples but a positive fraction
+of singles, take $V$ to be the singles. Their typical
+internal degree in $V$ is at most
+$(j-1)k+(N-W)$ up to the stated errors: changes at
+an ordinary or supported letter staying in $V$ have
+at most $W$ choices per active direction, and changing
+the upper letter within its range costs at most $N-W$.
+The cut within $V$ costs at most $KN$. Edges into
+multiples cost $o(k)$ on average. All contacts with
+supported words of $Z$ and of $F'$ together cost at
+most $2W$ in doubled units since only the one upper
+letter can change. Thus the bound is
+\[
+ (j-1)k+(N-k)+KN+2k .
+\]
+The margin follows from $(K+2)(1-\alpha)<1$.
+\item Otherwise take $V$ to be the supported words.
+The edges into other groups cost $o(k)$ on average.
+The bound is $(j-1+K+2b)k$ with margin one in units $k$.
+\end{itemize}
+All the claimed strict margins hold since $j\le r-2$,
+$K\le j$ and $r(1-2^{-1/r})<1$. Summing the successive
+removal costs telescopes. Equation \eqref{edit} is strictly
+positive in every case, a contradiction.
+\end{proof}
+
+\section{Iteration and the proof of the bound}
+\paragraph{Continuing a nested step.}
+Suppose Lemma~\ref{trim} applies. If $X$ contains $F'$,
+the next base is $F'$ with type $(A,b)$ and $j$ free
+positions. It has the required clipped description with
+the new strips. The additions to $F$ use only near indices.
+An unfilled extension of the earlier pivot, chosen as
+in Section 3, is a new pivot: changing the smallest high
+letter to ordinary still reaches $F$. It exists since
+only $O(q)$ cells were used. The remaining size is
+$o(k^j)$.
+
+If $X$ is properly inside $F'$, restrict to $[W]$.
+Optimality is preserved, since any improvement there is
+available on the original ground. Take family complements
+in this smaller graph and reverse the labels. This also
+preserves optimality by regularity and makes the families
+shifted. The complementary base now has type $(b,A)$
+and the increment is positive. We may take the new $k$
+to be $W$ and widen the two strips by $o(k)$ to include
+the old strips after reversal. To verify the pivot
+property, note that some cell in $\HH$ was added,
+since $F\subseteq X$. Use any such cell. With ordinary
+middle letters, replace its last specified low letter
+by a new ordinary value and sort. The word does not
+enter $F$, since the original $a<A$ initial entries
+and $b$ final entries have not changed. It leaves the
+added cells since it has fewer than $A$ low letters.
+Under reversal and complementation this is exactly the
+required test of the smallest specified high letter.
+One can choose all ordinary values away from both the
+old and widened strips. This verifies every condition for
+the next application of Section 3.
+
+\paragraph{Partial cells and frontiers.}
+If the second conclusion of Lemma~\ref{local} holds,
+let $I_0,I_1$ be the whole-cell ideals obtained by
+omitting or filling the partial cell. Both are legitimate
+ideals and are within one cell of $F'$. Outside the
+partial cell every maximal chosen word must already be
+maximal for $I_0$, and every minimal missing word must
+already be minimal missing for $I_1$. Inside the cell
+each frontier is bounded by the corresponding frontier
+of the optimal shifted middle family. Its middle ground
+is an interval, so this is the same order as in a Johnson
+graph of rank $j$. Thus the maximal and minimal counts
+are bounded by sums, without multiplication by the
+number of cells.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Induct on $r$. In rank one the frontiers have size at
+most one. In rank two a shifted family is represented by
+the lengths of its nonempty rows in the strict upper
+triangle of its adjacency matrix. These form a strictly
+decreasing partition. The sum of squared degrees is
+$2e(X)+2|X|$ for the underlying graph, so
+\cite[Theorem 2]{AFNW} applies. Each of the six possible
+optimal partitions consists of a bounded number of
+consecutive runs. Along a run the rightmost occupied
+column is constant. Thus both frontiers are bounded by
+an absolute constant.
+
+For $r\ge3$, consider any sequence of shifted optimizers.
+We may pass to subsequences. If the required bound failed,
+we could start with the ratio to $n^{1-1/r!}$ tending
+to infinity. Exclude empty or full families, which have
+trivial frontiers. Choose between the family and its
+complement with labels reversed as in the localization
+of \cite[Sections 2, 4--6]{Dense}. In this orientation
+there is an initial approximation by a complete family
+within $o(n^r)$ words, of limiting density at least one
+half. At a tie either orientation may be needed. Write
+the current size as $\binom kr+u$ with
+$0\le u<\binom{k}{r-1}$. Then $k/n\to\alpha\ge2^{-1/r}$.
+We spell out the two uses of the localization results.
+\begin{itemize}
+\item For $u/\binom{k}{r-1}$ tending to an interior
+limit, the shifted optimizer lies between the two
+consecutive complete families. This is the exact link
+argument of \cite[Sections 4--6]{Dense}. Their ground
+sets are initial intervals by shiftedness, or equivalently
+one may take the first $k$ and $k+1$ letters, since the
+presence of a complete family forces the first one and
+the support of a shifted family is initial. The link
+at $k+1$ is optimal and shifted. The two surrounding
+ideals depend only on the last coordinate. The partial
+cell argument gives the desired bound by rank induction.
+\item At a limiting endpoint the optimizer is nested
+with a complete family on $k$ or $k+1$ letters by
+\cite[Section 2]{Rows}. For both this and the preceding
+item, the local proofs need only the chosen initial
+approximation, the limiting ground ratio and the strict
+margin $(r+1)(1-\alpha)<1$. The density gap in the
+global statements is used to select the initial
+orientation. The same distinction at a limiting tie is
+explained in \cite[Section 6]{Triples}. At the lower
+endpoint use the complete family on $[k]$ as base
+of type $(0,1)$, with pivot the letter $k+1$. Enlarge
+the strips to include this letter. At the upper endpoint
+restrict to $[k+1]$ and complement with reversed labels.
+Use the empty base of type $(1,0)$ and the first letter
+as pivot on this smaller ground. In either case the
+increment is $o(n^{r-1})$. At zero increment we are done.
+\end{itemize}
+
+We now have a base whose frontiers at tuple length one
+have bounded size. Starting with exponent parameter
+$\gamma=1$, maintain a frontier bound $O(n^{1-\gamma})$.
+A refinement of tuple length $\ell=r-j$ changes only
+$O(q)=o(n)$ whole tuples. By Lemma~\ref{changes} this
+replaces $\gamma$ by $\gamma/\ell$. For a terminal
+partial cell use the same estimate, including a possible
+one additional tuple, separately for both surrounding
+ideals. The frontier bound for the middle family is
+$O(n^{1-1/j!})$ by rank induction, which suffices.
+At $j=1$ the remaining symmetric difference is $O(n)$
+words by \eqref{linear}. At any stage with only $O(n)$
+words to handle, apply Lemma~\ref{changes} at tuple
+length $r$ and stop. All restrictions, extensions and
+reversals cost at most an additive constant per operation
+by Section 2.
+
+In each nonterminal step the number of specified
+positions strictly increases. The factors dividing
+$\gamma$ thus form a subsequence of $2,3,\ldots,r$.
+The resulting exponent parameter is at least $1/r!$.
+This contradicts the choice of a violating sequence
+and proves uniformity.
+\end{proof}
+
+\section{Finite checks and limitations}
+The program \href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/checks/frontiers.py}{\texttt{frontiers.py}} lists antichains in increasing
+lexicographic order, adding the weight of the newly covered
+tuples at each step. It independently recounts each retained
+witness using the multiplicities of its $(r-1)$-sets. The
+default test compares against previously computed exact values
+for $2\le n\le9$, $1\le r\le\lfloor n/2\rfloor$, and
+$n=10,11$, $1\le r\le3$. It includes the empty and full
+families. The cutoff exceeded every attained depth, so all
+ideals were visited. The results are
+\[
+\begin{array}{lrr}
+\toprule
+ & \text{All 26 graphs} & J(11,3)\\
+\midrule
+\text{Cardinalities checked} & 983 & 166\\
+\text{Ideals visited} & 4\,775\,726 & 3\,803\,648\\
+\text{Maximizing ideals} &1\,589 &218\\
+\text{Largest maximal frontier of an optimum} &4&3\\
+\bottomrule
+\end{array}
+\]
+Every value agreed. For example, at $J(11,3)$ the largest
+frontier among all ideals has size thirteen. With an arbitrary
+smaller cutoff the scores returned at attained sizes are
+lower bounds, with no automatic certificate of optimality.
+
+The file \href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/lean/Frontiers.lean}{\texttt{Frontiers.lean}} checks selected inequalities,
+including the gap argument, rounding estimates and the margins
+in the trimming argument. The asymptotic and structural proofs
+are on paper. The computations give no threshold for the
+theorem. In particular we leave open whether the number of
+maximal tuples is bounded as a function of rank alone.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
+at positive density in the Kleitman--West problem}, companion
+preprint, 30 December 2026.
+\bibitem{Rows} R. Gounder and S. Schmidt, \emph{Repeated failures
+of signed orders at positive density}, companion preprint,
+30 December 2026.
+\bibitem{Mixed} R. Gounder and S. Schmidt, \emph{Mixed extremal shapes
+near complete Johnson families}, companion preprint, 30 December 2026.
+\bibitem{Triples} R. Gounder and S. Schmidt, \emph{The Kleitman--West
+problem for triples}, companion preprint, 30 December 2026.
+\bibitem{AFNW} B. M. \'Abrego, S. Fern\'andez-Merchant, M. G. Neubauer
+and W. Watkins, \emph{Sum of squares of degrees in a graph},
+\href{https://arxiv.org/abs/0808.2234}{arXiv:0808.2234}.
+\bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West
+problem}, \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\end{thebibliography}
+\end{document}

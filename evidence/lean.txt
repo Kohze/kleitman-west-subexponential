@@ -1,0 +1,23 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+463760bf8d97149b7d5f5c472dd9f7f2e04b6cdc171a0b3dbc6bba7274e6a5fd  Frontiers.lean
+'Frontiers.shortGaps' depends on axioms: [propext, Quot.sound]
+'Frontiers.longGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.extremeWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.roundingCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.signedError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.middleGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.gapPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.singleMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.multipleMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.oneExterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.supportedMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.rankGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontiers.blockClip' depends on axioms: [propext, Quot.sound]
+'Frontiers.fixedLetter' does not depend on any axioms
+
+replaying CubeReview.Frontiers
+Exit status 0
