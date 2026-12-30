@@ -26,21 +26,21 @@
   "pages": 11,
   "pdf": {
     "path": "A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.pdf",
-    "sha256": "733e0d6608e669b4d9a56efb66877df1046f9480aa7e2f3c61fce082f1dada5c",
-    "bytes": 272586
+    "sha256": "b3fed61c206c959557e60736b3bc4d5f7201a2c1cf616aa1a9cec14c967c4fd7",
+    "bytes": 273861
   },
   "tex": {
     "path": "A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.tex",
-    "sha256": "0fd39c9dd0b4fd0c2ce846f7fbe1d52abf71bed06d565b1219c85372daa08a55",
-    "bytes": 41804
+    "sha256": "a5d9ffc5928f44a259375ce046d4bc490fa2f3c9949611b4d6adfebe3e0a77ac",
+    "bytes": 42155
   },
-  "pdf_url": "https://github.com/Kohze/kleitman-west-subexponential/releases/download/v1.0.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.pdf",
-  "tex_url": "https://github.com/Kohze/kleitman-west-subexponential/releases/download/v1.0.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.tex",
+  "pdf_url": "https://github.com/Kohze/kleitman-west-subexponential/releases/download/v1.1.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-subexponential/releases/download/v1.1.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.tex",
   "repository": "https://github.com/Kohze/kleitman-west-subexponential",
-  "source_directory": "https://github.com/Kohze/kleitman-west-subexponential/tree/v1.0.0/",
+  "source_directory": "https://github.com/Kohze/kleitman-west-subexponential/tree/v1.1.0/",
   "citation": "A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.bib",
-  "release": "https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.0.0",
-  "version": "v1.0.0",
+  "release": "https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.1.0",
+  "version": "v1.1.0",
   "status": "preprint",
   "resource_type": "report",
   "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
@@ -49,14 +49,16 @@
     "Frontiers": 17
   },
   "lean_sources": [
-    "https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/lean/Frontiers.lean"
+    "https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/lean/Frontiers.lean"
   ],
   "computations": [
-    "https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/checks/frontiers.py"
+    "https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/checks/frontiers.py"
   ],
   "evidence": [
-    "https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/evidence/frontier-values.csv",
-    "https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/evidence/frontiers.json",
-    "https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/evidence/lean.txt"
-  ]
+    "https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/evidence/frontier-values.csv",
+    "https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/evidence/frontiers.json",
+    "https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/evidence/lean.txt"
+  ],
+  "changes": "Updates the references for localization and the diagram argument used by the search.",
+  "previous_release": "https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.0.0"
 }

@@ -1,21 +1,25 @@
 # A subexponential algorithm for the Kleitman–West problem
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.0.0](https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.0.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-subexponential/releases/download/v1.0.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.bib) · [Download all files](https://github.com/Kohze/kleitman-west-subexponential/releases/download/v1.0.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-subexponential/releases/download/v1.1.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.bib) · [Download all files](https://github.com/Kohze/kleitman-west-subexponential/releases/download/v1.1.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem-source.zip)
 
 A bound on the number of maximal members of every shifted optimum gives a subexponential search at fixed rank.
 
 The asymptotic threshold is ineffective. The paper depends on companion arguments on dense and near-complete families, all awaiting independent review.
 
+## Changes in v1.1.0
+
+Updates the references for localization and the diagram argument used by the search. [Previous edition](https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.0.0).
+
 ## Formal checks
 
 The checks cover the gap and margin inequalities and selected algebra. The structural and asymptotic arguments remain on paper.
 
-[Frontiers.lean](https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/lean/Frontiers.lean) (17)
+[Frontiers.lean](https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/lean/Frontiers.lean) (17)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/evidence/lean.txt) records 17 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/evidence/lean.txt) records 17 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
 
 ## Reproduce the checks
 

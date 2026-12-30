@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Subexponential search at fixed rank}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -40,7 +40,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \newcommand{\HH}{\mathcal H}
@@ -869,7 +869,7 @@ and proves uniformity.
 \end{proof}
 
 \section{Finite checks and limitations}
-The program \href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/checks/frontiers.py}{\texttt{frontiers.py}} lists antichains in increasing
+The program \href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/checks/frontiers.py}{\texttt{frontiers.py}} lists antichains in increasing
 lexicographic order, adding the weight of the newly covered
 tuples at each step. It independently recounts each retained
 witness using the multiplicities of its $(r-1)$-sets. The
@@ -895,7 +895,7 @@ frontier among all ideals has size thirteen. With an arbitrary
 smaller cutoff the scores returned at attained sizes are
 lower bounds, with no automatic certificate of optimality.
 
-The file \href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/lean/Frontiers.lean}{\texttt{Frontiers.lean}} checks selected inequalities,
+The file \href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/lean/Frontiers.lean}{\texttt{Frontiers.lean}} checks selected inequalities,
 including the gap argument, rounding estimates and the margins
 in the trimming argument. The asymptotic and structural proofs
 are on paper. The computations give no threshold for the
@@ -905,10 +905,10 @@ maximal tuples is bounded as a function of rank alone.
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/A-Subexponential-Algorithm-for-the-Kleitman-West-Problem.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-subexponential/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -916,15 +916,13 @@ OpenAI Codex contributed substantially to the mathematical development, checking
 
 \begin{thebibliography}{9}
 \bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
-at positive density in the Kleitman--West problem}, companion
-preprint, 30 December 2026.
+at positive density in the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Rows} R. Gounder and S. Schmidt, \emph{Repeated failures
-of signed orders at positive density}, companion preprint,
-30 December 2026.
+of signed orders at positive density}, \href{https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Mixed} R. Gounder and S. Schmidt, \emph{Mixed extremal shapes
-near complete Johnson families}, companion preprint, 30 December 2026.
+near complete Johnson families}, \href{https://github.com/Kohze/kleitman-west-mixed-shapes/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Triples} R. Gounder and S. Schmidt, \emph{The Kleitman--West
-problem for triples}, companion preprint, 30 December 2026.
+problem for triples}, \href{https://github.com/Kohze/kleitman-west-triples/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{AFNW} B. M. \'Abrego, S. Fern\'andez-Merchant, M. G. Neubauer
 and W. Watkins, \emph{Sum of squares of degrees in a graph},
 \href{https://arxiv.org/abs/0808.2234}{arXiv:0808.2234}.
